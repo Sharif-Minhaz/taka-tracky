@@ -155,7 +155,7 @@ export async function refreshTokens(): Promise<TokenBundle | null> {
 }
 
 export function loadTokens(): TokenBundle | null {
-	const raw = sessionStorage.getItem(STORAGE_KEY);
+	const raw = localStorage.getItem(STORAGE_KEY);
 	if (!raw) return null;
 	try {
 		return JSON.parse(raw) as TokenBundle;
@@ -165,11 +165,11 @@ export function loadTokens(): TokenBundle | null {
 }
 
 function saveTokens(tokens: TokenBundle): void {
-	sessionStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
+	localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
 }
 
 export function clearTokens(): void {
-	sessionStorage.removeItem(STORAGE_KEY);
+	localStorage.removeItem(STORAGE_KEY);
 	sessionStorage.removeItem(PKCE_VERIFIER_KEY);
 	sessionStorage.removeItem(PKCE_STATE_KEY);
 }

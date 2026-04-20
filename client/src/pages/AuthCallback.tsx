@@ -1,13 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
-import { exchangeCodeForTokens } from "../lib/auth";
+import { exchangeCodeForTokens, isAuthenticated } from "../lib/auth";
 
 export function AuthCallback() {
 	const [params] = useSearchParams();
 	const navigate = useNavigate();
 	const [error, setError] = useState<string | null>(null);
+	const ranRef = useRef(false);
 
 	useEffect(() => {
+		if (ranRef.current) return;
+		ranRef.current = true;
+
 		const code = params.get("code");
 		const state = params.get("state");
 		const oauthError = params.get("error");
@@ -17,13 +21,23 @@ export function AuthCallback() {
 			return;
 		}
 		if (!code || !state) {
+			if (isAuthenticated()) {
+				navigate("/", { replace: true });
+				return;
+			}
 			setError("Missing authorization code");
 			return;
 		}
 
 		exchangeCodeForTokens(code, state)
 			.then(() => navigate("/", { replace: true }))
-			.catch((err) => setError(err instanceof Error ? err.message : "Authentication failed"));
+			.catch((err) => {
+				if (isAuthenticated()) {
+					navigate("/", { replace: true });
+					return;
+				}
+				setError(err instanceof Error ? err.message : "Authentication failed");
+			});
 	}, [params, navigate]);
 
 	return (

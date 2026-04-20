@@ -24,7 +24,8 @@ Personal expense tracker, small but production-shaped.
   composition root.
 - **Hosted UI + PKCE instead of custom UI**: simpler, safer, and Cognito
   handles all password flows and social login redirects. Tokens live in
-  `sessionStorage`.
+  `localStorage` so sessions survive tab close until expiry; PKCE
+  verifier/state stay in `sessionStorage` (flow-scoped, single redirect).
 - **Presigned S3 PUT URLs**: the browser uploads directly to S3. The server
   only signs and deletes objects, never streams file bytes. Content type and
   size are validated before signing.
