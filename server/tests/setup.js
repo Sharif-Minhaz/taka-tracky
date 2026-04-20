@@ -1,0 +1,13 @@
+process.env.NODE_ENV = "test";
+process.env.PORT ??= "4000";
+process.env.MONGO_URI ??= "mongodb://localhost:27017/taka-tracky-test";
+process.env.REDIS_URL ??= "redis://localhost:6379";
+process.env.ALLOWED_ORIGINS ??= "http://localhost:5173";
+process.env.COGNITO_REGION ??= "us-east-1";
+process.env.COGNITO_USER_POOL_ID ??= "us-east-1_testpool";
+process.env.COGNITO_CLIENT_ID ??= "testclientid";
+process.env.AWS_REGION ??= "us-east-1";
+process.env.AWS_ACCESS_KEY_ID ??= "AKIATESTACCESSKEY";
+process.env.AWS_SECRET_ACCESS_KEY ??= "testsecretkey";
+process.env.S3_BUCKET ??= "taka-tracky-test";
+process.env.LOG_LEVEL ??= "silent";
