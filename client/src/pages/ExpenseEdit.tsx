@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { useCreateExpense, useExpense, useUpdateExpense } from "../hooks/useExpenses";
 import { ExpenseForm } from "../components/ExpenseForm";
 import type { ExpenseFormValues } from "../types/expense";
+import { ArrowLeft } from "lucide-react";
 
 type ExpenseEditProps = {
 	mode: "create" | "edit";
@@ -19,7 +20,7 @@ export function ExpenseEdit({ mode }: ExpenseEditProps) {
 			title: values.title,
 			amount: values.amount,
 			category: values.category,
-			date: values.date ? new Date(values.date).toISOString() : undefined,
+			date: values.date ? new Date(values.date).toISOString() : new Date().toISOString(),
 			notes: values.notes ?? "",
 			receiptKey: values.receiptKey ?? null,
 		};
@@ -39,7 +40,7 @@ export function ExpenseEdit({ mode }: ExpenseEditProps) {
 		<main className="min-h-screen bg-slate-50">
 			<div className="max-w-2xl mx-auto px-6 py-6 space-y-5">
 				<Link to="/" className="text-sm text-slate-500 hover:text-slate-700">
-					← Back to dashboard
+					<ArrowLeft className="inline-block mr-1" /> Back to dashboard
 				</Link>
 
 				<div className="bg-white border border-slate-200 rounded-lg p-6">

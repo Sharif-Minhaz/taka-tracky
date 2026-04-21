@@ -137,6 +137,15 @@ describe("GET /api/expenses", () => {
 		expect(res.body.data.items).toHaveLength(2);
 	});
 
+	it("filters by category case-insensitively", async () => {
+		const res = await request(app).get("/api/expenses?category=food");
+		expect(res.status).toBe(200);
+		expect(res.body.data.items).toHaveLength(2);
+		for (const item of res.body.data.items) {
+			expect(item.category).toBe("Food");
+		}
+	});
+
 	it("performs text search via q", async () => {
 		const res = await request(app).get("/api/expenses?q=sandwich");
 		expect(res.status).toBe(200);

@@ -33,7 +33,9 @@ export const cache = {
 		const raw = await safe(getRedis().get(key), null);
 		if (!raw) return null;
 		try {
-			return JSON.parse(raw);
+			const parsed = JSON.parse(raw);
+			console.log(`cache hit ${key}`);
+			return parsed;
 		} catch {
 			return null;
 		}
@@ -70,6 +72,10 @@ export const cache = {
 
 	async invalidateItem(userId, id) {
 		await safe(getRedis().del(itemKey(userId, id)), null);
+	},
+
+	async invalidateJSON(key) {
+		await safe(getRedis().del(key), null);
 	},
 
 	async invalidateUserLists(userId) {

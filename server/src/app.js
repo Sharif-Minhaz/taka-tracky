@@ -7,6 +7,7 @@ import { requireAuth } from "./middleware/auth.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { buildAuthRouter } from "./modules/auth/auth.routes.js";
 import { buildExpenseRouter } from "./modules/expense/expense.routes.js";
+import { buildCategoryRouter } from "./modules/category/category.routes.js";
 
 export function buildApp({ authMiddleware, allowedOrigins } = {}) {
 	const app = express();
@@ -34,6 +35,7 @@ export function buildApp({ authMiddleware, allowedOrigins } = {}) {
 
 	app.use("/api/auth", auth, buildAuthRouter());
 	app.use("/api/expenses", auth, buildExpenseRouter());
+	app.use("/api/categories", auth, buildCategoryRouter());
 
 	app.use(notFoundHandler);
 	app.use(errorHandler);

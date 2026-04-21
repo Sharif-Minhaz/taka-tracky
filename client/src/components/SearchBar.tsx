@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { useCategoryList } from "../hooks/useCategories";
 
 export type SearchFilters = {
 	q: string;
@@ -17,6 +18,9 @@ export function SearchBar({ initial, onApply }: SearchBarProps) {
 	const [from, setFrom] = useState(initial.from);
 	const [to, setTo] = useState(initial.to);
 	const [category, setCategory] = useState(initial.category);
+	const categoriesQuery = useCategoryList();
+	const categoryNames = categoriesQuery.data?.items.map((item) => item.name) ?? [];
+	if (category && !categoryNames.includes(category)) categoryNames.push(category);
 
 	function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
@@ -48,12 +52,20 @@ export function SearchBar({ initial, onApply }: SearchBarProps) {
 			</label>
 			<label className="block space-y-1">
 				<span className="text-xs font-medium text-slate-600">Category</span>
-				<input
-					type="text"
+				<select
 					value={category}
 					onChange={(event) => setCategory(event.target.value)}
-					className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-				/>
+					className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm bg-white"
+				>
+					<option value="">
+						{categoriesQuery.isLoading ? "Loading…" : "All categories"}
+					</option>
+					{categoryNames.map((name) => (
+						<option key={name} value={name}>
+							{name}
+						</option>
+					))}
+				</select>
 			</label>
 			<label className="block space-y-1">
 				<span className="text-xs font-medium text-slate-600">From</span>

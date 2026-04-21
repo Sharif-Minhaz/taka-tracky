@@ -23,6 +23,10 @@ export class ApiError extends Error {
 		return new ApiError(404, "NOT_FOUND", message);
 	}
 
+	static conflict(message = "Conflict") {
+		return new ApiError(409, "CONFLICT", message);
+	}
+
 	static tooManyRequests(message = "Too many requests") {
 		return new ApiError(429, "RATE_LIMITED", message);
 	}

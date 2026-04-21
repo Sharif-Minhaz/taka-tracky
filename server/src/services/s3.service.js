@@ -1,16 +1,12 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import {
-	DeleteObjectCommand,
-	GetObjectCommand,
-	PutObjectCommand,
-} from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { s3Client, S3_BUCKET } from "../config/aws.js";
 import { ApiError } from "../utils/ApiError.js";
 
 const MAX_BYTES = 5 * 1024 * 1024;
-const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
 const PUT_URL_TTL = 60;
 const GET_URL_TTL = 300;
 
@@ -23,10 +19,16 @@ function sanitizeFilename(name) {
 export const s3Service = {
 	validateUpload({ contentType, size }) {
 		if (!ALLOWED_TYPES.has(contentType)) {
-			throw ApiError.badRequest("UNSUPPORTED_TYPE", `Content type ${contentType} not allowed`);
+			throw ApiError.badRequest(
+				"UNSUPPORTED_TYPE",
+				`Content type ${contentType} not allowed`,
+			);
 		}
 		if (typeof size !== "number" || size <= 0 || size > MAX_BYTES) {
-			throw ApiError.badRequest("FILE_TOO_LARGE", `File size must be between 1 and ${MAX_BYTES} bytes`);
+			throw ApiError.badRequest(
+				"FILE_TOO_LARGE",
+				`File size must be between 1 and ${MAX_BYTES} bytes`,
+			);
 		}
 	},
 

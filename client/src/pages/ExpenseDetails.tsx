@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router";
 import { useDeleteExpense, useExpense } from "../hooks/useExpenses";
+import { ArrowLeft } from "lucide-react";
 
 const currencyFormat = new Intl.NumberFormat(undefined, {
 	style: "currency",
@@ -29,7 +30,7 @@ export function ExpenseDetails() {
 		<main className="min-h-screen bg-slate-50">
 			<div className="max-w-2xl mx-auto px-6 py-6 space-y-5">
 				<Link to="/" className="text-sm text-slate-500 hover:text-slate-700">
-					← Back to dashboard
+					<ArrowLeft className="inline-block mr-1" /> Back to dashboard
 				</Link>
 
 				{isLoading ? (
@@ -42,7 +43,9 @@ export function ExpenseDetails() {
 					<article className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
 						<header className="flex items-start justify-between gap-4">
 							<div>
-								<h1 className="text-2xl font-semibold text-slate-900">{data.title}</h1>
+								<h1 className="text-2xl font-semibold text-slate-900">
+									{data.title}
+								</h1>
 								<p className="text-sm text-slate-500 mt-1">
 									{data.category} · {dateFormat.format(new Date(data.date))}
 								</p>
@@ -55,7 +58,9 @@ export function ExpenseDetails() {
 						{data.notes ? (
 							<section>
 								<h2 className="text-sm font-medium text-slate-700">Notes</h2>
-								<p className="mt-1 text-sm text-slate-600 whitespace-pre-wrap">{data.notes}</p>
+								<p className="mt-1 text-sm text-slate-600 whitespace-pre-wrap">
+									{data.notes}
+								</p>
 							</section>
 						) : null}
 

@@ -16,7 +16,10 @@ function buildFilter(userId, query) {
 		if (query.from) filter.date.$gte = query.from;
 		if (query.to) filter.date.$lte = query.to;
 	}
-	if (query.category) filter.category = query.category;
+	if (query.category) {
+		const escaped = query.category.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+		filter.category = new RegExp(`^${escaped}$`, "i");
+	}
 	if (query.q) filter.$text = { $search: query.q };
 	return filter;
 }
