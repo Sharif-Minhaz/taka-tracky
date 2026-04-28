@@ -193,11 +193,20 @@ type IdTokenPayload = {
 	"cognito:username"?: string;
 };
 
+// Sample idToken (3 base64url parts joined by "."):
+//   eyJhbGciOiJSUzI1NiIsImtpZCI6ImFiYzEyMyJ9.eyJzdWIiOiJ1c2VyLTEyMyIsImVtYWlsIjoidXNlckBleGFtcGxlLmNvbSIsImNvZ25pdG86dXNlcm5hbWUiOiJ1c2VyMTIzIiwiZXhwIjoxNzQ1ODAwMDAwfQ.signature
+// Decoded payload (parts[1]):
+//   { "sub": "user-123", "email": "user@example.com", "cognito:username": "user123", "exp": 1745800000 }
 export function decodeIdToken(idToken: string): IdTokenPayload | null {
 	const parts = idToken.split(".");
 	if (parts.length < 2) return null;
 	try {
+		// in:  "eyJhbGciOi-JIUzI1NiJ9_abc"
+		// out: "eyJhbGciOi+JIUzI1NiJ9/abc" (- → +, _ → /)
 		const padded = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+		// in:  "eyJzdWIiOiJ1c2VyLTEyMyJ9"  (len 24, % 4 = 0, no padding added)
+		// in:  "eyJzdWIiOiJ1MTIzIn0"      (len 19, % 4 = 3, append "=" → len 20)
+		// out: '{"sub":"user-123"}'       (atob decodes base64 to raw JSON string)
 		const json = atob(padded + "=".repeat((4 - (padded.length % 4)) % 4));
 		return JSON.parse(json) as IdTokenPayload;
 	} catch {
